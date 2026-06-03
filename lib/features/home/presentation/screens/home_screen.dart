@@ -9,6 +9,7 @@ import '../../domain/entities/service_preview_entity.dart';
 import '../viewmodels/home_viewmodel.dart';
 import '../widgets/category_grid.dart';
 import '../widgets/section_header.dart';
+import '../widgets/recommended_services_section.dart';
 import '../widgets/service_preview_card.dart';
 
 import '../../../../core/theme/semantic_colors.dart';
@@ -98,18 +99,9 @@ class _HomeBody extends StatelessWidget {
           )
         else ...[
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-              child: const SectionHeader(title: 'Categories'),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverToBoxAdapter(
-              child: CategoryGrid(
-                categories: content.categories,
-                onCategoryTap: onCategoryTap,
-              ),
+            child: CategoriesSection(
+              categories: content.categories,
+              onCategoryTap: onCategoryTap,
             ),
           ),
           SliverToBoxAdapter(
@@ -123,12 +115,12 @@ class _HomeBody extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 200,
+              height: FeaturedServiceCardLayout.cardHeight,
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 scrollDirection: Axis.horizontal,
                 itemCount: content.featuredServices.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                separatorBuilder: (_, _) => const SizedBox(width: 14),
                 itemBuilder: (context, index) {
                   final service = content.featuredServices[index];
                   return ServicePreviewCard(
@@ -141,26 +133,9 @@ class _HomeBody extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
-              child: const SectionHeader(
-                title: 'Recommended for you',
-                subtitle: 'Based on popular bookings',
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverList.separated(
-              itemCount: content.recommendedServices.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final service = content.recommendedServices[index];
-                return ServicePreviewCard(
-                  service: service,
-                  onTap: () => onServiceTap(service),
-                );
-              },
+            child: RecommendedServicesSection(
+              services: content.recommendedServices,
+              onServiceTap: onServiceTap,
             ),
           ),
         ],
@@ -211,10 +186,11 @@ class _SearchResults extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (hasCategories) ...[
-            const SectionHeader(title: 'Categories'),
-            CategoryGrid(
+            CategoriesSection(
               categories: state.searchCategories,
               onCategoryTap: onCategoryTap,
+              showHeader: true,
+              padding: const EdgeInsets.only(top: 16, bottom: 0),
             ),
             const SizedBox(height: 20),
           ],

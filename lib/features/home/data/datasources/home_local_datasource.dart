@@ -14,6 +14,7 @@ class HomeLocalDatasource {
             id: e.key,
             name: e.value.name,
             iconName: e.value.iconName,
+            description: e.value.description,
             sortOrder: e.value.sortOrder,
           ),
         )
@@ -54,6 +55,7 @@ class HomeLocalDatasource {
             id: e.key,
             name: e.value.name,
             iconName: e.value.iconName,
+            description: e.value.description,
             sortOrder: e.value.sortOrder,
           ),
         )

@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../services/data/datasources/services_catalog.dart';
 import '../../domain/entities/booking_entity.dart';
+import 'booking_actions_menu.dart';
 import 'booking_status_badge.dart';
 
 import '../../../../core/theme/semantic_colors.dart';
@@ -73,6 +74,7 @@ class BookingCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       BookingStatusBadge(status: booking.status),
+                      BookingActionsMenu(booking: booking),
                     ],
                   ),
                   const SizedBox(height: 12),

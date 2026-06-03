@@ -5,15 +5,55 @@ import '../../domain/entities/service_entity.dart';
 class ServicesCatalog {
   ServicesCatalog._();
 
-  static const categoryMeta = <String, ({String name, String iconName, int sortOrder})>{
-    'ac': (name: 'AC Service & Repair', iconName: 'ac_unit', sortOrder: 1),
-    'cleaning': (name: 'Cleaning', iconName: 'cleaning_services', sortOrder: 2),
-    'plumbing': (name: 'Plumbing', iconName: 'plumbing', sortOrder: 3),
-    'electrician': (name: 'Electrician', iconName: 'electrical_services', sortOrder: 4),
-    'painting': (name: 'Painting', iconName: 'format_paint', sortOrder: 5),
-    'pest': (name: 'Pest Control', iconName: 'pest_control', sortOrder: 6),
-    'appliance': (name: 'Appliance Repair', iconName: 'kitchen', sortOrder: 7),
-    'beauty': (name: 'Beauty & Wellness', iconName: 'spa', sortOrder: 8),
+  static const categoryMeta = <String, ({String name, String iconName, int sortOrder, String description})>{
+    'ac': (
+      name: 'AC Service & Repair',
+      iconName: 'ac_unit',
+      sortOrder: 1,
+      description: 'Repair, servicing & gas refill',
+    ),
+    'cleaning': (
+      name: 'Cleaning',
+      iconName: 'cleaning_services',
+      sortOrder: 2,
+      description: 'Deep clean & home sanitization',
+    ),
+    'plumbing': (
+      name: 'Plumbing',
+      iconName: 'plumbing',
+      sortOrder: 3,
+      description: 'Leaks, taps & pipe repairs',
+    ),
+    'electrician': (
+      name: 'Electrician',
+      iconName: 'electrical_services',
+      sortOrder: 4,
+      description: 'Wiring, switches & installations',
+    ),
+    'painting': (
+      name: 'Painting',
+      iconName: 'format_paint',
+      sortOrder: 5,
+      description: 'Interior & exterior painting',
+    ),
+    'pest': (
+      name: 'Pest Control',
+      iconName: 'pest_control',
+      sortOrder: 6,
+      description: 'Cockroach, termite & ant control',
+    ),
+    'appliance': (
+      name: 'Appliance Repair',
+      iconName: 'kitchen',
+      sortOrder: 7,
+      description: 'Fridge, AC & washing machine',
+    ),
+    'beauty': (
+      name: 'Beauty & Wellness',
+      iconName: 'spa',
+      sortOrder: 8,
+      description: 'Salon, spa & wellness at home',
+    ),
   };
 
   static String? categoryName(String id) => categoryMeta[id]?.name;
@@ -196,6 +236,7 @@ class ServicesCatalog {
       rating: 4.7,
       reviewCount: 380,
       imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
+      isFeatured: true,
     ),
     _service(
       id: 'tap-repair',
@@ -241,6 +282,7 @@ class ServicesCatalog {
       rating: 4.8,
       reviewCount: 670,
       imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800',
+      isFeatured: true,
     ),
     _service(
       id: 'wiring-check',
@@ -285,6 +327,7 @@ class ServicesCatalog {
       rating: 4.8,
       reviewCount: 950,
       imageUrl: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda?w=800',
+      isFeatured: true,
     ),
     _service(
       id: 'termite-check',
@@ -307,6 +350,7 @@ class ServicesCatalog {
       rating: 4.5,
       reviewCount: 430,
       imageUrl: 'https://images.unsplash.com/photo-1626806770312-66c8aa2a2247?w=800',
+      isFeatured: true,
     ),
     _service(
       id: 'fridge-repair',
@@ -341,6 +385,7 @@ class ServicesCatalog {
       rating: 4.8,
       reviewCount: 620,
       imageUrl: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db949?w=800',
+      isFeatured: true,
     ),
   ];
 }

@@ -9,7 +9,7 @@ class BookingsMockData {
 
   static const _userId = 'mock-user-001';
 
-  static List<BookingEntity> get all => [
+  static List<BookingEntity> get seed => [
         BookingEntity(
           id: 'mock-1',
           userId: _userId,
@@ -23,6 +23,7 @@ class BookingsMockData {
           pincode: '400001',
           estimatedPrice: 599,
           status: AppConstants.statusConfirmed,
+          trackingStep: 2,
           createdAt: _now.subtract(const Duration(days: 1)),
         ),
         BookingEntity(
@@ -38,6 +39,7 @@ class BookingsMockData {
           pincode: '400001',
           estimatedPrice: 2499,
           status: AppConstants.statusPending,
+          trackingStep: 1,
           createdAt: _now.subtract(const Duration(hours: 6)),
         ),
         BookingEntity(
@@ -53,6 +55,7 @@ class BookingsMockData {
           pincode: '400001',
           estimatedPrice: 349,
           status: AppConstants.statusInProgress,
+          trackingStep: 4,
           createdAt: _now.subtract(const Duration(days: 2)),
         ),
         BookingEntity(
@@ -68,6 +71,7 @@ class BookingsMockData {
           pincode: '400001',
           estimatedPrice: 1299,
           status: AppConstants.statusCompleted,
+          trackingStep: 5,
           createdAt: _now.subtract(const Duration(days: 14)),
         ),
         BookingEntity(
@@ -83,6 +87,9 @@ class BookingsMockData {
           pincode: '400001',
           estimatedPrice: 449,
           status: AppConstants.statusCompleted,
+          trackingStep: 5,
+          userRating: 5,
+          userReview: 'Quick and professional wiring fix.',
           createdAt: _now.subtract(const Duration(days: 45)),
         ),
         BookingEntity(
@@ -101,6 +108,9 @@ class BookingsMockData {
           createdAt: _now.subtract(const Duration(days: 28)),
         ),
       ];
+
+  @Deprecated('Use mockBookingsProvider via Riverpod')
+  static List<BookingEntity> get all => seed;
 
   static List<BookingEntity> upcoming(List<BookingEntity> bookings) {
     return bookings.where((b) {

@@ -9,9 +9,9 @@ import '../widgets/booking_card.dart';
 import '../widgets/empty_bookings_view.dart';
 
 import '../../../../core/theme/semantic_colors.dart';
+
 class MyBookingsScreen extends ConsumerWidget {
   const MyBookingsScreen({super.key});
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final upcoming = ref.watch(upcomingBookingsProvider);

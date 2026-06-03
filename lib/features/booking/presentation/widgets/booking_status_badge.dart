@@ -1,33 +1,29 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../utils/booking_status_utils.dart';
 
 class BookingStatusBadge extends StatelessWidget {
   const BookingStatusBadge({super.key, required this.status});
 
   final String status;
 
-  static String labelFor(String status) {
-    return switch (status) {
-      AppConstants.statusPending => 'Pending',
-      AppConstants.statusConfirmed => 'Confirmed',
-      AppConstants.statusInProgress => 'In Progress',
-      AppConstants.statusCompleted => 'Completed',
-      AppConstants.statusCancelled => 'Cancelled',
-      _ => status,
-    };
-  }
+  static String labelFor(String status) => BookingStatusUtils.displayLabel(status);
 
   static Color colorFor(String status) {
-    return switch (status) {
-      AppConstants.statusConfirmed => AppColors.success,
-      AppConstants.statusInProgress => AppColors.warning,
-      AppConstants.statusCompleted => AppColors.primary,
-      AppConstants.statusCancelled => AppColors.error,
-      AppConstants.statusPending => AppColors.textSecondary,
-      _ => AppColors.textSecondary,
-    };
+    if (BookingStatusUtils.isInProgress(status)) {
+      return AppColors.warning;
+    }
+    if (BookingStatusUtils.isCompleted(status)) {
+      return AppColors.primary;
+    }
+    if (BookingStatusUtils.isCancelled(status)) {
+      return AppColors.error;
+    }
+    if (BookingStatusUtils.isUpcoming(status)) {
+      return AppColors.success;
+    }
+    return AppColors.textSecondary;
   }
 
   @override

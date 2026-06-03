@@ -15,6 +15,9 @@ class BookingEntity extends Equatable {
     required this.estimatedPrice,
     required this.status,
     required this.createdAt,
+    this.trackingStep = 0,
+    this.userRating,
+    this.userReview,
   });
 
   final String id;
@@ -30,6 +33,38 @@ class BookingEntity extends Equatable {
   final double estimatedPrice;
   final String status;
   final DateTime createdAt;
+  final int trackingStep;
+  final int? userRating;
+  final String? userReview;
+
+  BookingEntity copyWith({
+    String? scheduledDate,
+    String? timeSlot,
+    String? status,
+    int? trackingStep,
+    int? userRating,
+    String? userReview,
+    bool clearReview = false,
+  }) {
+    return BookingEntity(
+      id: id,
+      userId: userId,
+      serviceId: serviceId,
+      serviceName: serviceName,
+      categoryId: categoryId,
+      scheduledDate: scheduledDate ?? this.scheduledDate,
+      timeSlot: timeSlot ?? this.timeSlot,
+      address: address,
+      city: city,
+      pincode: pincode,
+      estimatedPrice: estimatedPrice,
+      status: status ?? this.status,
+      createdAt: createdAt,
+      trackingStep: trackingStep ?? this.trackingStep,
+      userRating: clearReview ? null : (userRating ?? this.userRating),
+      userReview: clearReview ? null : (userReview ?? this.userReview),
+    );
+  }
 
   @override
   List<Object?> get props => [
@@ -46,5 +81,8 @@ class BookingEntity extends Equatable {
         estimatedPrice,
         status,
         createdAt,
+        trackingStep,
+        userRating,
+        userReview,
       ];
 }
