@@ -4,6 +4,7 @@ import '../../domain/entities/category_entity.dart';
 import '../utils/category_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class CategoryGrid extends StatelessWidget {
   const CategoryGrid({
     super.key,
@@ -46,7 +47,7 @@ class _CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: context.semantic.surface,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -54,7 +55,7 @@ class _CategoryCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.semantic.border),
           ),
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -63,7 +64,7 @@ class _CategoryCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.semantic.primaryLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -79,7 +80,7 @@ class _CategoryCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: context.semantic.textPrimary,
                       height: 1.2,
                     ),
               ),

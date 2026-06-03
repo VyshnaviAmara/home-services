@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/route_paths.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../providers/services_providers.dart';
 import '../widgets/service_list_tile.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ServiceListingScreen extends ConsumerWidget {
   const ServiceListingScreen({
     super.key,
@@ -42,7 +42,7 @@ class ServiceListingScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.search_off, size: 48, color: AppColors.textSecondary),
+                    Icon(Icons.search_off, size: 48, color: context.semantic.textSecondary),
                     const SizedBox(height: 16),
                     Text(
                       'No services in $resolvedName yet',

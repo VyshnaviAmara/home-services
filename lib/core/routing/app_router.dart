@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/screens/otp_verification_screen.dart';
-import '../../features/auth/presentation/screens/phone_login_screen.dart';
-import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/booking/presentation/screens/booking_confirmation_screen.dart';
 import '../../features/booking/presentation/screens/my_bookings_screen.dart';
 import '../../features/booking/presentation/screens/schedule_service_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/profile/presentation/screens/complete_profile_screen.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/manage_addresses_screen.dart';
-import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/services/presentation/screens/service_detail_screen.dart';
 import '../../features/services/presentation/screens/service_listing_screen.dart';
 import '../../features/shell/presentation/screens/main_shell_screen.dart';
@@ -26,40 +23,22 @@ final _routerRefreshProvider = Provider<RouterRefreshNotifier>((ref) {
 });
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authStateProvider);
   final refresh = ref.watch(_routerRefreshProvider);
 
   return GoRouter(
-    initialLocation: RoutePaths.login,
+    initialLocation: RoutePaths.home,
     refreshListenable: refresh,
     redirect: (context, state) {
-      final isLoggedIn = authState.maybeWhen(
-        data: (user) => user != null,
-        orElse: () => false,
-      );
-      final isAuthRoute = state.matchedLocation == RoutePaths.login ||
-          state.matchedLocation == RoutePaths.otp;
-
-      if (!isLoggedIn && !isAuthRoute) {
-        return RoutePaths.login;
+      if (state.matchedLocation == RoutePaths.login ||
+          state.matchedLocation == RoutePaths.otp) {
+        return RoutePaths.home;
       }
-      if (isLoggedIn && isAuthRoute) {
+      if (state.matchedLocation == RoutePaths.profile) {
         return RoutePaths.home;
       }
       return null;
     },
     routes: [
-      GoRoute(
-        path: RoutePaths.login,
-        builder: (context, state) => const PhoneLoginScreen(),
-      ),
-      GoRoute(
-        path: RoutePaths.otp,
-        builder: (context, state) {
-          final phone = state.extra as String? ?? '';
-          return OtpVerificationScreen(phoneNumber: phone);
-        },
-      ),
       ShellRoute(
         builder: (context, state, child) => MainShellScreen(child: child),
         routes: [
@@ -70,10 +49,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RoutePaths.bookings,
             builder: (context, state) => const MyBookingsScreen(),
-          ),
-          GoRoute(
-            path: RoutePaths.profile,
-            builder: (context, state) => const ProfileScreen(),
           ),
         ],
       ),
@@ -122,4 +97,3 @@ final routerProvider = Provider<GoRouter>((ref) {
 class RouterRefreshNotifier extends ChangeNotifier {
   void refresh() => notifyListeners();
 }
-

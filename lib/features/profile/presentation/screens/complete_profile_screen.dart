@@ -9,6 +9,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../booking/presentation/providers/booking_flow_provider.dart';
 import '../viewmodels/complete_profile_viewmodel.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class CompleteProfileScreen extends ConsumerStatefulWidget {
   const CompleteProfileScreen({super.key, this.serviceId});
 
@@ -96,9 +97,9 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
+                    Text(
                       'We need your details to schedule the service at your address.',
-                      style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+                      style: TextStyle(color: context.semantic.textSecondary, height: 1.4),
                     ),
                     const SizedBox(height: 24),
                     TextFormField(
@@ -153,7 +154,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                     ),
                     if (state.error != null) ...[
                       const SizedBox(height: 16),
-                      Text(state.error!, style: const TextStyle(color: AppColors.error)),
+                      Text(state.error!, style: TextStyle(color: AppColors.error)),
                     ],
                     const SizedBox(height: 32),
                     PrimaryButton(

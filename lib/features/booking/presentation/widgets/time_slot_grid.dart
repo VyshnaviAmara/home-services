@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class TimeSlotGrid extends StatelessWidget {
   const TimeSlotGrid({
     super.key,
@@ -27,10 +28,10 @@ class TimeSlotGrid extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: isSelected ? AppColors.primaryLight : AppColors.surface,
+              color: isSelected ? context.semantic.primaryLight : context.semantic.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSelected ? AppColors.primary : AppColors.border,
+                color: isSelected ? AppColors.primary : context.semantic.border,
                 width: isSelected ? 1.5 : 1,
               ),
             ),
@@ -39,7 +40,7 @@ class TimeSlotGrid extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                color: isSelected ? AppColors.primary : context.semantic.textPrimary,
               ),
             ),
           ),

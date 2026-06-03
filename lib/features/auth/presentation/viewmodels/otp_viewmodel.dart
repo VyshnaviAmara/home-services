@@ -36,7 +36,7 @@ class OtpViewModel extends Notifier<OtpState> {
     state = state.copyWith(isLoading: true, clearError: true);
 
     try {
-      final repo = await ref.read(authRepositoryProvider.future);
+      final repo = await ref.read(authRepositoryFutureProvider.future);
       await repo.verifyOtp(verificationId: '', otp: otp);
       state = state.copyWith(isLoading: false, isVerified: true);
       return true;
@@ -55,7 +55,7 @@ class OtpViewModel extends Notifier<OtpState> {
   Future<bool> resendOtp(String phone) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      final repo = await ref.read(authRepositoryProvider.future);
+      final repo = await ref.read(authRepositoryFutureProvider.future);
       await repo.sendOtp(phoneNumber: phone);
       state = state.copyWith(isLoading: false);
       return true;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ProfileMenuTile extends StatelessWidget {
   const ProfileMenuTile({
     super.key,
@@ -23,7 +24,7 @@ class ProfileMenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: context.semantic.surface,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
@@ -32,7 +33,7 @@ class ProfileMenuTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.semantic.border),
           ),
           child: Row(
             children: [
@@ -54,16 +55,16 @@ class ProfileMenuTile extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
-                        color: titleColor ?? AppColors.textPrimary,
+                        color: titleColor ?? context.semantic.textPrimary,
                       ),
                     ),
                     if (subtitle != null) ...[
                       const SizedBox(height: 2),
                       Text(
                         subtitle!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: context.semantic.textSecondary,
                         ),
                       ),
                     ],
@@ -72,7 +73,7 @@ class ProfileMenuTile extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right,
-                color: titleColor ?? AppColors.textSecondary,
+                color: titleColor ?? context.semantic.textSecondary,
               ),
             ],
           ),

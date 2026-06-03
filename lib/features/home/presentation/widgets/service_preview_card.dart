@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/service_preview_entity.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ServicePreviewCard extends StatelessWidget {
   const ServicePreviewCard({
     super.key,
@@ -37,7 +38,7 @@ class _HorizontalCard extends StatelessWidget {
     return SizedBox(
       width: 260,
       child: Material(
-        color: AppColors.surface,
+        color: context.semantic.surface,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -55,7 +56,7 @@ class _HorizontalCard extends StatelessWidget {
                       service.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
                       ),
@@ -65,7 +66,7 @@ class _HorizontalCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       Formatters.currency(service.price),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
                         fontSize: 16,
@@ -91,7 +92,7 @@ class _VerticalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: context.semantic.surface,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -109,7 +110,7 @@ class _VerticalCard extends StatelessWidget {
                       service.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
                       ),
@@ -119,8 +120,8 @@ class _VerticalCard extends StatelessWidget {
                       service.description,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
+                      style: TextStyle(
+                        color: context.semantic.textSecondary,
                         fontSize: 13,
                       ),
                     ),
@@ -131,16 +132,16 @@ class _VerticalCard extends StatelessWidget {
                       children: [
                         Text(
                           Formatters.currency(service.price),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                         Text(
                           '• ${service.durationLabel}',
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
+                          style: TextStyle(
+                            color: context.semantic.textSecondary,
                             fontSize: 12,
                           ),
                         ),
@@ -150,9 +151,9 @@ class _VerticalCard extends StatelessWidget {
                 ),
               ),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(right: 8),
-              child: Icon(Icons.chevron_right, color: AppColors.textSecondary),
+              child: Icon(Icons.chevron_right, color: context.semantic.textSecondary),
             ),
           ],
         ),
@@ -182,7 +183,7 @@ class _ServiceImage extends StatelessWidget {
       placeholder: (_, _) => Container(
         width: width,
         height: height,
-        color: AppColors.primaryLight,
+        color: context.semantic.primaryLight,
         child: const Center(
           child: CircularProgressIndicator(strokeWidth: 2),
         ),
@@ -190,7 +191,7 @@ class _ServiceImage extends StatelessWidget {
       errorWidget: (_, _, _) => Container(
         width: width,
         height: height,
-        color: AppColors.primaryLight,
+        color: context.semantic.primaryLight,
         child: const Icon(Icons.image_not_supported_outlined),
       ),
     );
@@ -211,9 +212,9 @@ class _RatingRow extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           '${Formatters.rating(rating)} ($reviewCount)',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
-            color: AppColors.textSecondary,
+            color: context.semantic.textSecondary,
           ),
         ),
       ],

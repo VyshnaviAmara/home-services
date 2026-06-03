@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class DatePickerStrip extends StatelessWidget {
   const DatePickerStrip({
     super.key,
@@ -36,10 +37,10 @@ class DatePickerStrip extends StatelessWidget {
               duration: const Duration(milliseconds: 200),
               width: 64,
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : AppColors.surface,
+                color: isSelected ? AppColors.primary : context.semantic.surface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : AppColors.border,
+                  color: isSelected ? AppColors.primary : context.semantic.border,
                 ),
               ),
               child: Column(
@@ -50,7 +51,7 @@ class DatePickerStrip extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: isSelected ? Colors.white70 : AppColors.textSecondary,
+                      color: isSelected ? Colors.white70 : context.semantic.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -59,14 +60,14 @@ class DatePickerStrip extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: isSelected ? Colors.white : AppColors.textPrimary,
+                      color: isSelected ? Colors.white : context.semantic.textPrimary,
                     ),
                   ),
                   Text(
                     DateFormat('MMM').format(date),
                     style: TextStyle(
                       fontSize: 11,
-                      color: isSelected ? Colors.white70 : AppColors.textSecondary,
+                      color: isSelected ? Colors.white70 : context.semantic.textSecondary,
                     ),
                   ),
                 ],

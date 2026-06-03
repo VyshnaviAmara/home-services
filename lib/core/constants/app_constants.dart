@@ -13,6 +13,7 @@ class AppConstants {
   // Local storage keys
   static const String sessionUserIdKey = 'session_user_id';
   static const String sessionPhoneKey = 'session_phone';
+  static const String themeModeKey = 'theme_mode';
 
   // India country code for phone auth
   static const String defaultCountryCode = '+91';

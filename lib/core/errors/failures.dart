@@ -17,7 +17,7 @@ class NetworkFailure extends Failure {
   const NetworkFailure([super.message = 'No internet connection.']);
 }
 
-class AuthFailure extends Failure {
+class AuthFailure extends Failure implements Exception {
   const AuthFailure(super.message);
 }
 

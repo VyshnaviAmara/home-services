@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-
+import '../../../../core/theme/semantic_colors.dart';
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
@@ -29,15 +28,15 @@ class SectionHeader extends StatelessWidget {
                   title,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
+                        color: context.semantic.textPrimary,
                       ),
                 ),
                 if (subtitle != null) ...[
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     subtitle!,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.semantic.textSecondary,
                         ),
                   ),
                 ],

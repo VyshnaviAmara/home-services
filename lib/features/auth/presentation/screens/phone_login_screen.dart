@@ -9,6 +9,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../viewmodels/login_viewmodel.dart';
 import '../widgets/phone_input_field.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class PhoneLoginScreen extends ConsumerStatefulWidget {
   const PhoneLoginScreen({super.key});
 
@@ -56,7 +57,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLight,
+                    color: context.semantic.primaryLight,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Icon(
@@ -70,14 +71,14 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                   'Welcome to Home Services',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
+                        color: context.semantic.textPrimary,
                       ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   'Enter your mobile number to continue. We\'ll send you a one-time password.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                         height: 1.5,
                       ),
                 ),
@@ -90,7 +91,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                   const SizedBox(height: 16),
                   Text(
                     loginState.error!,
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(color: AppColors.error),
                   ),
                 ],
                 const SizedBox(height: 32),
@@ -104,7 +105,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                   'By continuing, you agree to our Terms of Service and Privacy Policy.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                       ),
                 ),
               ],

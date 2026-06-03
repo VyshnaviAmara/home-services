@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class PhoneInputField extends StatelessWidget {
   const PhoneInputField({
     super.key,
@@ -23,9 +23,9 @@ class PhoneInputField extends StatelessWidget {
           height: 56,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.semantic.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.semantic.border),
           ),
           alignment: Alignment.center,
           child: Text(

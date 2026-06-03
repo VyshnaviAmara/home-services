@@ -40,7 +40,7 @@ class LoginViewModel extends Notifier<LoginState> {
     state = state.copyWith(isLoading: true, clearError: true, phoneNumber: phone);
 
     try {
-      final repo = await ref.read(authRepositoryProvider.future);
+      final repo = await ref.read(authRepositoryFutureProvider.future);
       await repo.sendOtp(phoneNumber: phone);
       state = state.copyWith(isLoading: false, otpSent: true);
       return true;

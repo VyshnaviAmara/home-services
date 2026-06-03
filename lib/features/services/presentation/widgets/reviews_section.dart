@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/review_entity.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ReviewsSection extends StatelessWidget {
   const ReviewsSection({
     super.key,
@@ -26,7 +27,7 @@ class ReviewsSection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.primaryLight,
+                color: context.semantic.primaryLight,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -35,19 +36,19 @@ class ReviewsSection extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     Formatters.rating(averageRating),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
-                      color: AppColors.textPrimary,
+                      color: context.semantic.textPrimary,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             Text(
               '$reviewCount reviews',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: context.semantic.textSecondary),
             ),
           ],
         ),
@@ -70,9 +71,9 @@ class _ReviewCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.semantic.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.semantic.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,10 +82,10 @@ class _ReviewCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: AppColors.primaryLight,
+                backgroundColor: context.semantic.primaryLight,
                 child: Text(
                   review.userName.isNotEmpty ? review.userName[0] : '?',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.bold,
                   ),
@@ -97,13 +98,13 @@ class _ReviewCard extends StatelessWidget {
                   children: [
                     Text(
                       review.userName,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
+                      style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     Text(
                       review.createdAt,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                       ),
                     ),
                   ],
@@ -121,9 +122,9 @@ class _ReviewCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             review.comment,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: AppColors.textPrimary,
+              color: context.semantic.textPrimary,
               height: 1.4,
             ),
           ),

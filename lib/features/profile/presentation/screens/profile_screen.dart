@@ -31,10 +31,10 @@ class ProfileScreen extends ConsumerWidget {
 
     if (confirmed != true || !context.mounted) return;
 
-    final repo = await ref.read(authRepositoryProvider.future);
+    final repo = await ref.read(authRepositoryFutureProvider.future);
     await repo.signOut();
     if (context.mounted) {
-      context.go(RoutePaths.login);
+      context.go(RoutePaths.home);
     }
   }
 

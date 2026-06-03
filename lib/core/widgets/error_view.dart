@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import 'primary_button.dart';
 
+import '../theme/semantic_colors.dart';
 class ErrorView extends StatelessWidget {
   const ErrorView({
     super.key,
@@ -27,7 +28,7 @@ class ErrorView extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.semantic.textSecondary,
                   ),
             ),
             if (onRetry != null) ...[

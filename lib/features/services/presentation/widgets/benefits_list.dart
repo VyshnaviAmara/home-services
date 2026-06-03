@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class BenefitsList extends StatelessWidget {
   const BenefitsList({super.key, required this.benefits});
 
@@ -22,9 +23,9 @@ class BenefitsList extends StatelessWidget {
                   Expanded(
                     child: Text(
                       b,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
-                        color: AppColors.textPrimary,
+                        color: context.semantic.textPrimary,
                         height: 1.35,
                       ),
                     ),

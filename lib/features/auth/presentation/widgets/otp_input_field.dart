@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import '../../../../core/theme/app_colors.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class OtpInputField extends StatelessWidget {
   const OtpInputField({
     super.key,
@@ -32,7 +32,7 @@ class OtpInputField extends StatelessWidget {
         hintText: '• • • • • •',
         hintStyle: TextStyle(
           letterSpacing: 8,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.semantic.textSecondary.withValues(alpha: 0.5),
         ),
       ),
       onChanged: (value) {

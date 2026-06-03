@@ -8,6 +8,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../providers/booking_flow_provider.dart';
 import '../widgets/booking_summary_card.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class BookingConfirmationScreen extends ConsumerWidget {
   const BookingConfirmationScreen({super.key});
 
@@ -48,18 +49,18 @@ class BookingConfirmationScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Review your booking',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
+                color: context.semantic.textPrimary,
               ),
             ),
-            const SizedBox(height: 8),
-            const Text(
+            SizedBox(height: 8),
+            Text(
               'Please verify the details below before confirming.',
-              style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+              style: TextStyle(color: context.semantic.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 24),
             BookingSummaryCard(
@@ -71,7 +72,7 @@ class BookingConfirmationScreen extends ConsumerWidget {
             ),
             if (flow.error != null) ...[
               const SizedBox(height: 16),
-              Text(flow.error!, style: const TextStyle(color: AppColors.error)),
+              Text(flow.error!, style: TextStyle(color: AppColors.error)),
             ],
           ],
         ),

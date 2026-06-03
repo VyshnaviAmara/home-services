@@ -24,7 +24,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> sendOtp({required String phoneNumber}) async {
     try {
       await _remote.sendOtp(phoneNumber: phoneNumber);
-    } on Exception catch (e) {
+    } catch (e) {
+      if (e is AuthFailure) rethrow;
       throw AuthFailure(_mapError(e));
     }
   }
@@ -41,7 +42,8 @@ class AuthRepositoryImpl implements AuthRepository {
         phone: user.phoneNumber,
       );
       return user;
-    } on Exception catch (e) {
+    } catch (e) {
+      if (e is AuthFailure) rethrow;
       throw AuthFailure(_mapError(e));
     }
   }

@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/service_entity.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ServiceListTile extends StatelessWidget {
   const ServiceListTile({
     super.key,
@@ -18,14 +19,14 @@ class ServiceListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: context.semantic.surface,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.semantic.border),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -41,7 +42,7 @@ class ServiceListTile extends StatelessWidget {
                   placeholder: (_, _) => Container(
                     width: 110,
                     height: 110,
-                    color: AppColors.primaryLight,
+                    color: context.semantic.primaryLight,
                     child: const Center(
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
@@ -49,7 +50,7 @@ class ServiceListTile extends StatelessWidget {
                   errorWidget: (_, _, _) => Container(
                     width: 110,
                     height: 110,
-                    color: AppColors.primaryLight,
+                    color: context.semantic.primaryLight,
                     child: const Icon(Icons.image_not_supported_outlined),
                   ),
                 ),
@@ -64,10 +65,10 @@ class ServiceListTile extends StatelessWidget {
                         service.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
-                          color: AppColors.textPrimary,
+                          color: context.semantic.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -75,9 +76,9 @@ class ServiceListTile extends StatelessWidget {
                         service.description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: context.semantic.textSecondary,
                           height: 1.3,
                         ),
                       ),
@@ -88,9 +89,9 @@ class ServiceListTile extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${Formatters.rating(service.rating)} (${service.reviewCount})',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: AppColors.textSecondary,
+                              color: context.semantic.textSecondary,
                             ),
                           ),
                         ],
@@ -100,7 +101,7 @@ class ServiceListTile extends StatelessWidget {
                         children: [
                           Text(
                             Formatters.currency(service.price),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                               color: AppColors.primary,
@@ -109,9 +110,9 @@ class ServiceListTile extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             '• ${service.durationLabel}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: AppColors.textSecondary,
+                              color: context.semantic.textSecondary,
                             ),
                           ),
                         ],
@@ -120,9 +121,9 @@ class ServiceListTile extends StatelessWidget {
                   ),
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 44, right: 8),
-                child: Icon(Icons.chevron_right, color: AppColors.textSecondary),
+                child: Icon(Icons.chevron_right, color: context.semantic.textSecondary),
               ),
             ],
           ),

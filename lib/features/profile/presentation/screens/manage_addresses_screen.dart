@@ -8,6 +8,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../providers/profile_providers.dart';
 import '../utils/profile_mappers.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ManageAddressesScreen extends ConsumerWidget {
   const ManageAddressesScreen({super.key});
 
@@ -37,18 +38,18 @@ class ManageAddressesScreen extends ConsumerWidget {
                   Icon(
                     Icons.location_off_outlined,
                     size: 56,
-                    color: AppColors.textSecondary.withValues(alpha: 0.5),
+                    color: context.semantic.textSecondary.withValues(alpha: 0.5),
                   ),
                   const SizedBox(height: 16),
                   const Text(
                     'No saved address',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: 8),
+                  Text(
                     'Add your address so professionals can reach you for bookings.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+                    style: TextStyle(color: context.semantic.textSecondary, height: 1.4),
                   ),
                   const SizedBox(height: 24),
                   PrimaryButton(
@@ -63,9 +64,9 @@ class ManageAddressesScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              const Text(
+              Text(
                 'Your service address is used for all home service bookings.',
-                style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+                style: TextStyle(color: context.semantic.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 20),
               _AddressCard(
@@ -100,9 +101,9 @@ class _AddressCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.semantic.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.semantic.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +113,7 @@ class _AddressCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.semantic.primaryLight,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.home_outlined, color: AppColors.primary),
@@ -121,7 +122,7 @@ class _AddressCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
                   ),
@@ -145,11 +146,11 @@ class _AddressCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Text(
             fullAddress,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.semantic.textSecondary,
               height: 1.4,
             ),
           ),

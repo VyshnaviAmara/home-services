@@ -3,67 +3,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/route_paths.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/service_preview_entity.dart';
 import '../viewmodels/home_viewmodel.dart';
 import '../widgets/category_grid.dart';
-import '../widgets/home_search_bar.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_preview_card.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
+import '../../../../core/theme/semantic_colors.dart';
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  final _searchController = TextEditingController();
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
-  void _openCategory(CategoryEntity category) {
+  void _openCategory(BuildContext context, CategoryEntity category) {
     context.push('${RoutePaths.category}/${category.id}', extra: category.name);
   }
 
-  void _openService(ServicePreviewEntity service) {
+  void _openService(BuildContext context, ServicePreviewEntity service) {
     context.push('${RoutePaths.service}/${service.id}');
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final homeAsync = ref.watch(homeViewModelProvider);
 
-    return Scaffold(
-      body: SafeArea(
-        child: homeAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => ErrorView(
-            message: e.toString(),
-            onRetry: () => ref.read(homeViewModelProvider.notifier).refresh(),
-          ),
-          data: (state) => RefreshIndicator(
-            onRefresh: () => ref.read(homeViewModelProvider.notifier).refresh(),
-            child: _HomeBody(
-              state: state,
-              searchController: _searchController,
-              onSearchChanged: (q) =>
-                  ref.read(homeViewModelProvider.notifier).onSearchChanged(q),
-              onSearchClear: () {
-                _searchController.clear();
-                ref.read(homeViewModelProvider.notifier).clearSearch();
-              },
-              onCategoryTap: _openCategory,
-              onServiceTap: _openService,
-            ),
-          ),
+    return homeAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => ErrorView(
+        message: e.toString(),
+        onRetry: () => ref.read(homeViewModelProvider.notifier).refresh(),
+      ),
+      data: (state) => RefreshIndicator(
+        onRefresh: () => ref.read(homeViewModelProvider.notifier).refresh(),
+        child: _HomeBody(
+          state: state,
+          onCategoryTap: (c) => _openCategory(context, c),
+          onServiceTap: (s) => _openService(context, s),
         ),
       ),
     );
@@ -73,17 +48,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 class _HomeBody extends StatelessWidget {
   const _HomeBody({
     required this.state,
-    required this.searchController,
-    required this.onSearchChanged,
-    required this.onSearchClear,
     required this.onCategoryTap,
     required this.onServiceTap,
   });
 
   final HomeUiState state;
-  final TextEditingController searchController;
-  final ValueChanged<String> onSearchChanged;
-  final VoidCallback onSearchClear;
   final void Function(CategoryEntity) onCategoryTap;
   final void Function(ServicePreviewEntity) onServiceTap;
 
@@ -99,7 +68,7 @@ class _HomeBody extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -107,27 +76,26 @@ class _HomeBody extends StatelessWidget {
                   'What are you looking for?',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
+                        color: context.semantic.textPrimary,
                       ),
                 ),
-                const SizedBox(height: 4),
-                const Text(
+                SizedBox(height: 4),
+                Text(
                   'Book trusted professionals at home',
-                  style: TextStyle(color: AppColors.textSecondary),
-                ),
-                const SizedBox(height: 20),
-                HomeSearchBar(
-                  controller: searchController,
-                  onChanged: onSearchChanged,
-                  onClear: onSearchClear,
-                  showClear: state.hasActiveSearch,
+                  style: TextStyle(color: context.semantic.textSecondary),
                 ),
               ],
             ),
           ),
         ),
         if (state.hasActiveSearch)
-          SliverToBoxAdapter(child: _SearchResults(state: state, onServiceTap: onServiceTap, onCategoryTap: onCategoryTap))
+          SliverToBoxAdapter(
+            child: _SearchResults(
+              state: state,
+              onServiceTap: onServiceTap,
+              onCategoryTap: onCategoryTap,
+            ),
+          )
         else ...[
           SliverToBoxAdapter(
             child: Padding(
@@ -226,12 +194,12 @@ class _SearchResults extends StatelessWidget {
     final hasServices = state.searchServices.isNotEmpty;
 
     if (!hasCategories && !hasServices) {
-      return const Padding(
-        padding: EdgeInsets.all(32),
+      return Padding(
+        padding: const EdgeInsets.all(32),
         child: Center(
           child: Text(
             'No results found',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: context.semantic.textSecondary),
           ),
         ),
       );

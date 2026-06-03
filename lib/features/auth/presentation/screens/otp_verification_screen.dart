@@ -11,6 +11,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../viewmodels/otp_viewmodel.dart';
 import '../widgets/otp_input_field.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class OtpVerificationScreen extends ConsumerStatefulWidget {
   const OtpVerificationScreen({super.key, required this.phoneNumber});
 
@@ -109,11 +110,11 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   'Enter the 6-digit code sent to +91 $maskedPhone',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                       ),
                 ),
                 const SizedBox(height: 40),
@@ -125,7 +126,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                   const SizedBox(height: 16),
                   Text(
                     otpState.error!,
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(color: AppColors.error),
                   ),
                 ],
                 const SizedBox(height: 32),
@@ -144,7 +145,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                           : 'Resend OTP',
                       style: TextStyle(
                         color: _resendSeconds > 0
-                            ? AppColors.textSecondary
+                            ? context.semantic.textSecondary
                             : AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),

@@ -12,7 +12,7 @@ final authRemoteDatasourceProvider = Provider<AuthRemoteDatasource>((ref) {
   );
 });
 
-final authRepositoryProvider = FutureProvider<AuthRepository>((ref) async {
+final authRepositoryFutureProvider = FutureProvider<AuthRepository>((ref) async {
   final session = await ref.watch(sessionServiceProvider.future);
   return AuthRepositoryImpl(
     remoteDatasource: ref.watch(authRemoteDatasourceProvider),

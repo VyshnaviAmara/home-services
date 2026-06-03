@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class BookingSummaryCard extends StatelessWidget {
   const BookingSummaryCard({
     super.key,
@@ -25,19 +26,19 @@ class BookingSummaryCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.semantic.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.semantic.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             serviceName,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: context.semantic.textPrimary,
             ),
           ),
           const SizedBox(height: 16),
@@ -50,13 +51,13 @@ class BookingSummaryCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Estimated price',
-                style: TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: context.semantic.textSecondary),
               ),
               Text(
                 Formatters.currency(price),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
@@ -86,9 +87,9 @@ class _SummaryRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: AppColors.textPrimary,
+              color: context.semantic.textPrimary,
               height: 1.35,
             ),
           ),

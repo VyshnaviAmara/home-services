@@ -10,6 +10,7 @@ import '../providers/services_providers.dart';
 import '../widgets/benefits_list.dart';
 import '../widgets/reviews_section.dart';
 
+import '../../../../core/theme/semantic_colors.dart';
 class ServiceDetailScreen extends ConsumerWidget {
   const ServiceDetailScreen({super.key, required this.serviceId});
 
@@ -40,9 +41,9 @@ class ServiceDetailScreen extends ConsumerWidget {
                 background: CachedNetworkImage(
                   imageUrl: service.imageUrl,
                   fit: BoxFit.cover,
-                  placeholder: (_, _) => Container(color: AppColors.primaryLight),
+                  placeholder: (_, _) => Container(color: context.semantic.primaryLight),
                   errorWidget: (_, _, _) => Container(
-                    color: AppColors.primaryLight,
+                    color: context.semantic.primaryLight,
                     child: const Icon(Icons.image_not_supported_outlined, size: 48),
                   ),
                 ),
@@ -63,25 +64,25 @@ class ServiceDetailScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded, color: Color(0xFFFFB800), size: 20),
-                        const SizedBox(width: 4),
+                        Icon(Icons.star_rounded, color: Color(0xFFFFB800), size: 20),
+                        SizedBox(width: 4),
                         Text(
                           '${Formatters.rating(service.rating)} • ${service.reviewCount} reviews',
-                          style: const TextStyle(color: AppColors.textSecondary),
+                          style: TextStyle(color: context.semantic.textSecondary),
                         ),
-                        const Spacer(),
+                        Spacer(),
                         Text(
                           service.durationLabel,
-                          style: const TextStyle(color: AppColors.textSecondary),
+                          style: TextStyle(color: context.semantic.textSecondary),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Text(
                       service.description,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                         height: 1.5,
                       ),
                     ),
@@ -125,16 +126,16 @@ class ServiceDetailScreen extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Starts at',
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.textSecondary,
+                        color: context.semantic.textSecondary,
                       ),
                     ),
                     Text(
                       Formatters.currency(service.price),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -169,7 +170,7 @@ class _PricingCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primaryLight,
+        color: context.semantic.primaryLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
       ),
@@ -181,16 +182,16 @@ class _PricingCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Estimated price',
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textSecondary,
+                    color: context.semantic.textSecondary,
                   ),
                 ),
                 Text(
                   Formatters.currency(price),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                     color: AppColors.primary,
@@ -199,9 +200,9 @@ class _PricingCard extends StatelessWidget {
               ],
             ),
           ),
-          const Text(
+          Text(
             'Taxes extra',
-            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.semantic.textSecondary),
           ),
         ],
       ),
